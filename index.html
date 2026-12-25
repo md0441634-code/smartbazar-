@@ -1,56 +1,68 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-Smart Bazar Online 
+<title>Smart Bazar Online</title>
+
+<style>
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f5f5;
 }
+
 header {
   background: #087b45;
   color: white;
   padding: 20px;
   text-align: center;
 }
-h1 { margin: 0; }
+
+h1 {
+  margin: 0;
+}
+
 .search {
   padding: 15px;
+  text-align: center;
 }
+
 input {
   width: 90%;
   padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
+
 .products {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
   padding: 15px;
-}
-.product {
-  background: white;
-  padding: 15px;
-  border-radius: 10px;
   text-align: center;
 }
-.product button {
+
+.product {
+  background: white;
+  padding: 20px;
+  margin: 12px;
+  border-radius: 8px;
+}
+
+button {
   background: #087b45;
   color: white;
   border: none;
-  padding: 10px;
-  border-radius: 6px;
+  padding: 12px 20px;
+  border-radius: 5px;
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <h1>Smart Bazar</h1>
-  <p>আপনার অনলাইন শপিং মার্কেটপ্লেস</p>
+  <p>আপনার অনলাইন শপিং মার্কেট</p>
 </header>
 
 <div class="search">
@@ -58,15 +70,12 @@ input {
 </div>
 
 <div class="products">
+  <h2>আমাদের পণ্য</h2>
+
   <div class="product">
-    <h3>পণ্য ১</h3>
-    <p>৳ ৫০০</p>
-    <button>কার্টে যোগ করুন</button>
-  </div>
-  <div class="product">
-    <h3>পণ্য ২</h3>
-    <p>৳ ৮০০</p>
-    <button>কার্টে যোগ করুন</button>
+    <h3>নতুন পণ্য</h3>
+    <p>পণ্যের বিস্তারিত এখানে দেখুন</p>
+    <button>অর্ডার করুন</button>
   </div>
 </div>
 
