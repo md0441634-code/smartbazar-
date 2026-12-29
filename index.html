@@ -1,83 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Bazar Online</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Smart Bazar — সহজে অনলাইনে কেনাকাটা করুন।">
+<title>Smart Bazar | অনলাইন শপিং</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-}
-
-header {
-  background: #087b45;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-h1 {
-  margin: 0;
-}
-
-.search {
-  padding: 15px;
-  text-align: center;
-}
-
-input {
-  width: 90%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-.products {
-  padding: 15px;
-  text-align: center;
-}
-
-.product {
-  background: white;
-  padding: 20px;
-  margin: 12px;
-  border-radius: 8px;
-}
-
-button {
-  background: #087b45;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 5px;
-}
+:root{--green:#087b45;--dark:#075b35;--bg:#f5f7f5;--ink:#17251d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800}header small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+.cart{background:white;color:var(--dark);border:0;border-radius:9px;padding:10px 15px;font-weight:bold}
+.hero{padding:38px 5%;background:linear-gradient(120deg,#e0f3e8,#f7fbf8);text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,42px);color:var(--dark)}.hero p{margin:0 0 20px}
+.search{width:min(600px,100%);padding:14px;border:1px solid #cbd8cf;border-radius:9px;font-size:16px}
+main{max-width:1100px;margin:auto;padding:25px 5%}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.product{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 12px #173b2410}
+.product .symbol{height:105px;display:grid;place-items:center;background:#edf6ef;border-radius:9px;font-size:48px}
+.product h3{margin:14px 0 6px}.muted{color:#65746a;font-size:14px}.price{font-weight:800;color:var(--dark);margin:12px 0}
+button{cursor:pointer}.buy{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 15px;width:100%;font-weight:bold}
+.notice{background:#fff8e6;border:1px solid #f0dfaa;border-radius:10px;padding:14px;margin-top:20px;font-size:14px}
+footer{text-align:center;padding:25px;background:#123c29;color:white;margin-top:25px}
+.empty{padding:25px;text-align:center;color:#65746a;grid-column:1/-1}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>Smart Bazar</h1>
-  <p>আপনার অনলাইন শপিং মার্কেট</p>
-</header>
-
-<div class="search">
-  <input type="text" placeholder="পণ্য খুঁজুন...">
+<header><div class="brand">🛍️ Smart Bazar<small>আপনার অনলাইন শপিং মার্কেট</small></div><button class="cart" id="cart">🛒 কার্ট: 0</button></header>
+<section class="hero"><h1>স্বাগতম Smart Bazar-এ</h1><p>আপনার পছন্দের পণ্য খুঁজে নিন সহজেই</p><input class="search" id="search" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." aria-label="পণ্য খুঁজুন"></section>
+<main><div class="section-head"><h2>আমাদের পণ্য</h2><span class="muted">নমুনা পণ্য</span></div>
+<div class="grid" id="products">
+<article class="product" data-name="টি শার্ট t shirt"><div class="symbol">👕</div><h3>টি-শার্ট</h3><div class="muted">দৈনন্দিন ব্যবহারের পোশাক</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="টি-শার্ট">কার্টে যোগ করুন</button></article>
+<article class="product" data-name="ব্যাগ bag"><div class="symbol">🎒</div><h3>ব্যাগ</h3><div class="muted">দৈনন্দিন ব্যবহারের ব্যাগ</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="ব্যাগ">কার্টে যোগ করুন</button></article>
+<article class="product" data-name="ঘড়ি watch"><div class="symbol">⌚</div><h3>ঘড়ি</h3><div class="muted">স্টাইলিশ ঘড়ি</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="ঘড়ি">কার্টে যোগ করুন</button></article>
+<article class="product" data-name="জুতা shoes"><div class="symbol">👟</div><h3>জুতা</h3><div class="muted">আরামদায়ক জুতা</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="জুতা">কার্টে যোগ করুন</button></article>
 </div>
-
-<div class="products">
-  <h2>আমাদের পণ্য</h2>
-
-  <div class="product">
-    <h3>নতুন পণ্য</h3>
-    <p>পণ্যের বিস্তারিত এখানে দেখুন</p>
-    <button>অর্ডার করুন</button>
-  </div>
-</div>
-
-</body>
-</html>
+<div class="notice">এটি Smart Bazar-এর প্রাথমিক প্রদর্শনী ওয়েবসাইট। পণ্যের প্রকৃত দাম, অর্ডার, পেমেন্ট ও বিক্রেতা ব্যবস্থাপনা চালুর আগে যুক্ত করতে হবে।</div>
+</main>
+<footer>© <span id="year"></span> Smart Bazar · সর্বস্বত্ব সংরক্ষিত</footer>
+<script>
+let count=0;document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{count++;document.getElementById('cart').textContent='🛒 কার্ট: '+count;}));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.hidden=!p.dataset.name.includes(q));});
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('cart').addEventListener('click',()=>alert('আপনার কার্টে '+count+'টি নমুনা পণ্য আছে। অর্ডার ব্যবস্থা এখনো চালু হয়নি।'));
+</script>
+</body></html>
