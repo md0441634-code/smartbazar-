@@ -1,5 +1,6 @@
 name: Deploy Smart Bazar to GitHub Pages
 
+# Deployment check after GitHub Pages was enabled in repository settings.
 on:
   push:
     branches: ["main"]
