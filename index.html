@@ -118,7 +118,7 @@ async function refreshAccount(){
  el('roleText').textContent='অ্যাকাউন্টের ধরন: '+(profile?.account_role||'customer');
  const {data:apps}=await db.from('seller_applications').select('status,shop_name').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);
  const app=apps?.[0];el('sellerStatus').textContent=app?'বিক্রেতা আবেদন: '+app.shop_name+' — '+({pending:'পর্যালোচনায় আছে',approved:'অনুমোদিত',rejected:'অনুমোদিত হয়নি'}[app.status]||app.status):'আপনি এখনো বিক্রেতার আবেদন করেননি।';
- el('sellerApplyBox').classList.toggle('hidden',!!app);
+ el('sellerApplyBox').classList.toggle('hidden',!!app && app.status!=='rejected');
  el('sellerProductBox').classList.toggle('hidden',profile?.account_role!=='seller');
 }
 el('accountBtn').addEventListener('click',()=>{el('authPanel').classList.toggle('hidden');el('authPanel').scrollIntoView({behavior:'smooth'});});
