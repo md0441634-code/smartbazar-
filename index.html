@@ -1,47 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Smart Bazar — সহজে অনলাইনে কেনাকাটা করুন।">
-<title>Smart Bazar | অনলাইন শপিং</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Smart Bazar — অনলাইন কেনাকাটা ও বিক্রেতা মার্কেটপ্লেস">
+<title>Smart Bazar | অনলাইন মার্কেটপ্লেস</title>
 <style>
-:root{--green:#087b45;--dark:#075b35;--bg:#f5f7f5;--ink:#17251d}
+:root{--green:#087b45;--dark:#075b35;--bg:#f4f7f5;--ink:#17251d;--muted:#65746a}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--green);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-size:26px;font-weight:800}header small{display:block;font-size:13px;font-weight:400;margin-top:4px}
-.cart{background:white;color:var(--dark);border:0;border-radius:9px;padding:10px 15px;font-weight:bold}
-.hero{padding:38px 5%;background:linear-gradient(120deg,#e0f3e8,#f7fbf8);text-align:center}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,42px);color:var(--dark)}.hero p{margin:0 0 20px}
-.search{width:min(600px,100%);padding:14px;border:1px solid #cbd8cf;border-radius:9px;font-size:16px}
-main{max-width:1100px;margin:auto;padding:25px 5%}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.product{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 12px #173b2410}
-.product .symbol{height:105px;display:grid;place-items:center;background:#edf6ef;border-radius:9px;font-size:48px}
-.product h3{margin:14px 0 6px}.muted{color:#65746a;font-size:14px}.price{font-weight:800;color:var(--dark);margin:12px 0}
-button{cursor:pointer}.buy{background:var(--green);color:white;border:0;border-radius:8px;padding:11px 15px;width:100%;font-weight:bold}
-.notice{background:#fff8e6;border:1px solid #f0dfaa;border-radius:10px;padding:14px;margin-top:20px;font-size:14px}
-footer{text-align:center;padding:25px;background:#123c29;color:white;margin-top:25px}
-.empty{padding:25px;text-align:center;color:#65746a;grid-column:1/-1}
+header{background:var(--green);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800}.brand small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{cursor:pointer;font:inherit}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700}.light{background:white;color:var(--dark)}.primary{background:var(--green);color:white}.danger{background:#fce9e9;color:#8a2020}
+.hero{padding:35px 5%;background:linear-gradient(120deg,#e0f3e8,#f7fbf8);text-align:center}.hero h1{margin:0 0 10px;color:var(--dark);font-size:clamp(27px,5vw,42px)}
+.search{width:min(650px,100%);padding:13px;border:1px solid #cbd8cf;border-radius:9px;font-size:16px}
+main{max-width:1100px;margin:auto;padding:24px 5%}.panel{background:white;border-radius:12px;padding:18px;margin:18px 0;box-shadow:0 2px 12px #173b2410}
+h2{margin:0 0 14px;font-size:21px}.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.product{background:white;border:1px solid #e4ebe6;border-radius:12px;padding:16px}.symbol{height:105px;display:grid;place-items:center;background:#edf6ef;border-radius:9px;font-size:44px}
+.product h3{margin:12px 0 6px}.price{font-weight:800;color:var(--dark);margin:12px 0}.product button{width:100%}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;margin:6px 0 12px}textarea{min-height:75px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}
+.notice{background:#fff8e6;border:1px solid #f0dfaa;border-radius:9px;padding:13px;margin:14px 0;font-size:14px}
+.status{padding:10px;border-radius:8px;background:#eef6f0;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;padding:24px;background:#123c29;color:white;margin-top:25px}
+@media(max-width:600px){.row{grid-template-columns:1fr}header{align-items:flex-start}}
 </style>
 </head>
 <body>
-<header><div class="brand">🛍️ Smart Bazar<small>আপনার অনলাইন শপিং মার্কেট</small></div><button class="cart" id="cart">🛒 কার্ট: 0</button></header>
+<header><div class="brand">🛍️ Smart Bazar<small>আপনার অনলাইন শপিং মার্কেটপ্লেস</small></div>
+<nav><button class="btn light" id="accountBtn">লগইন / অ্যাকাউন্ট</button><button class="btn light" id="cartBtn">🛒 কার্ট: 0</button></nav></header>
 <section class="hero"><h1>স্বাগতম Smart Bazar-এ</h1><p>আপনার পছন্দের পণ্য খুঁজে নিন সহজেই</p><input class="search" id="search" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." aria-label="পণ্য খুঁজুন"></section>
-<main><div class="section-head"><h2>আমাদের পণ্য</h2><span class="muted">নমুনা পণ্য</span></div>
-<div class="grid" id="products">
-<article class="product" data-name="টি শার্ট t shirt"><div class="symbol">👕</div><h3>টি-শার্ট</h3><div class="muted">দৈনন্দিন ব্যবহারের পোশাক</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="টি-শার্ট">কার্টে যোগ করুন</button></article>
-<article class="product" data-name="ব্যাগ bag"><div class="symbol">🎒</div><h3>ব্যাগ</h3><div class="muted">দৈনন্দিন ব্যবহারের ব্যাগ</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="ব্যাগ">কার্টে যোগ করুন</button></article>
-<article class="product" data-name="ঘড়ি watch"><div class="symbol">⌚</div><h3>ঘড়ি</h3><div class="muted">স্টাইলিশ ঘড়ি</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="ঘড়ি">কার্টে যোগ করুন</button></article>
-<article class="product" data-name="জুতা shoes"><div class="symbol">👟</div><h3>জুতা</h3><div class="muted">আরামদায়ক জুতা</div><div class="price">দাম: পরে যোগ হবে</div><button class="buy" data-product="জুতা">কার্টে যোগ করুন</button></article>
-</div>
-<div class="notice">এটি Smart Bazar-এর প্রাথমিক প্রদর্শনী ওয়েবসাইট। পণ্যের প্রকৃত দাম, অর্ডার, পেমেন্ট ও বিক্রেতা ব্যবস্থাপনা চালুর আগে যুক্ত করতে হবে।</div>
+<main>
+<section class="panel hidden" id="authPanel"><h2>অ্যাকাউন্ট</h2><p class="muted">ইমেইল দিয়ে নতুন অ্যাকাউন্ট খুলুন অথবা লগইন করুন।</p>
+<label>নাম</label><input id="displayName" autocomplete="name" placeholder="আপনার নাম">
+<label>ইমেইল</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+<label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="কমপক্ষে ৮ অক্ষর">
+<div class="actions"><button class="btn primary" id="signupBtn">নতুন অ্যাকাউন্ট</button><button class="btn light" style="background:#eaf3ed" id="loginBtn">লগইন</button><button class="btn danger" id="closeAuth">বন্ধ</button></div><div id="authMessage" class="status" aria-live="polite"></div></section>
+<section class="panel hidden" id="userPanel"><div class="actions" style="justify-content:space-between"><div><h2 id="welcome">আপনার অ্যাকাউন্ট</h2><div class="muted" id="roleText"></div></div><button class="btn danger" id="logoutBtn">লগআউট</button></div>
+<div id="sellerStatus" class="status"></div>
+<div id="sellerApplyBox"><h2>বিক্রেতা হওয়ার আবেদন</h2><p class="muted">দোকানের আবেদন যাচাই করে অনুমোদন দেওয়া হবে। যোগাযোগের তথ্য অভিভাবক/দায়িত্বশীল প্রাপ্তবয়স্কের সহায়তায় দিন।</p>
+<label>দোকানের নাম</label><input id="shopName" placeholder="দোকানের নাম">
+<label>দোকানের যোগাযোগ নম্বর</label><input id="shopPhone" type="tel" placeholder="দোকানের যোগাযোগ নম্বর">
+<button class="btn primary" id="applySeller">আবেদন জমা দিন</button></div>
+<div id="sellerProductBox" class="hidden"><h2>আপনার পণ্য যোগ করুন</h2>
+<label>পণ্যের নাম</label><input id="productName" placeholder="পণ্যের নাম">
+<label>বর্ণনা</label><textarea id="productDescription" placeholder="পণ্যের বিবরণ"></textarea>
+<div class="row"><div><label>দাম (টাকা)</label><input id="productPrice" type="number" min="0.01" step="0.01" placeholder="দাম"></div><div><label>স্টক</label><input id="productStock" type="number" min="0" step="1" value="1"></div></div>
+<button class="btn primary" id="addProduct">পণ্য যোগ করুন</button></div>
+<div id="userMessage" class="status" aria-live="polite"></div></section>
+<div class="actions" style="justify-content:space-between;align-items:center"><h2>আমাদের পণ্য</h2><span class="muted" id="productCount">লোড হচ্ছে…</span></div>
+<div class="grid" id="products"><div class="panel">পণ্য লোড হচ্ছে…</div></div>
+<div class="notice">অর্ডার ও অনলাইন পেমেন্ট এখনো চালু হয়নি। পেমেন্ট ব্যবস্থা ও নিরাপদ অর্ডার যাচাই সম্পন্ন হলে চালু করা হবে।</div>
 </main>
 <footer>© <span id="year"></span> Smart Bazar · সর্বস্বত্ব সংরক্ষিত</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
-let count=0;document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{count++;document.getElementById('cart').textContent='🛒 কার্ট: '+count;}));
-document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.product').forEach(p=>p.hidden=!p.dataset.name.includes(q));});
-document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('cart').addEventListener('click',()=>alert('আপনার কার্টে '+count+'টি নমুনা পণ্য আছে। অর্ডার ব্যবস্থা এখনো চালু হয়নি।'));
+const SUPABASE_URL = "https://qvqciuuncjdnpshbvjve.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_BNgBqzf0zjr6PBfOPi6EYg_Q8ht08Tv";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const el = id => document.getElementById(id);
+let currentUser = null, currentProfile = null, cart = [];
+function message(id, text){el(id).textContent=text;}
+function money(v){return new Intl.NumberFormat('bn-BD',{style:'currency',currency:'BDT',maximumFractionDigits:2}).format(Number(v));}
+function productCard(p){
+ const card=document.createElement('article');card.className='product';card.dataset.name=(p.name||'').toLowerCase();
+ const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent='🛍️';
+ const title=document.createElement('h3');title.textContent=p.name;
+ const desc=document.createElement('p');desc.className='muted';desc.textContent=p.description||'';
+ const price=document.createElement('div');price.className='price';price.textContent=money(p.price_bdt);
+ const stock=document.createElement('div');stock.className='muted';stock.textContent='স্টক: '+p.stock;
+ const add=document.createElement('button');add.className='btn primary';add.textContent='কার্টে যোগ করুন';add.disabled=Number(p.stock)<=0;
+ add.addEventListener('click',()=>{cart.push(p);el('cartBtn').textContent='🛒 কার্ট: '+cart.length;});
+ card.append(symbol,title,desc,price,stock,add);return card;
+}
+async function loadProducts(){
+ const {data,error}=await db.from('products').select('id,name,description,price_bdt,stock').eq('is_active',true).gt('stock',0).order('created_at',{ascending:false});
+ const box=el('products');box.replaceChildren();
+ if(error){box.textContent='পণ্য এখন লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।';message('productCount','');return;}
+ if(!data.length){box.textContent='এখনো কোনো পণ্য প্রকাশ করা হয়নি।';el('productCount').textContent='০টি পণ্য';return;}
+ data.forEach(p=>box.appendChild(productCard(p)));el('productCount').textContent=data.length+'টি পণ্য';
+ filterProducts();
+}
+function filterProducts(){const q=el('search').value.trim().toLowerCase();document.querySelectorAll('.product').forEach(p=>p.hidden=!p.dataset.name.includes(q));}
+async function refreshAccount(){
+ const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
+ el('authPanel').classList.toggle('hidden',!!currentUser);el('userPanel').classList.toggle('hidden',!currentUser);
+ if(!currentUser){currentProfile=null;return;}
+ const {data:profile}=await db.from('profiles').select('display_name,account_role').eq('id',currentUser.id).maybeSingle();
+ currentProfile=profile;el('welcome').textContent='স্বাগতম, '+(profile?.display_name||currentUser.email||'ব্যবহারকারী');
+ el('roleText').textContent='অ্যাকাউন্টের ধরন: '+(profile?.account_role||'customer');
+ const {data:apps}=await db.from('seller_applications').select('status,shop_name').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);
+ const app=apps?.[0];el('sellerStatus').textContent=app?'বিক্রেতা আবেদন: '+app.shop_name+' — '+({pending:'পর্যালোচনায় আছে',approved:'অনুমোদিত',rejected:'অনুমোদিত হয়নি'}[app.status]||app.status):'আপনি এখনো বিক্রেতার আবেদন করেননি।';
+ el('sellerApplyBox').classList.toggle('hidden',!!app);
+ el('sellerProductBox').classList.toggle('hidden',profile?.account_role!=='seller');
+}
+el('accountBtn').addEventListener('click',()=>{el('authPanel').classList.toggle('hidden');el('authPanel').scrollIntoView({behavior:'smooth'});});
+el('closeAuth').addEventListener('click',()=>el('authPanel').classList.add('hidden'));
+el('signupBtn').addEventListener('click',async()=>{
+ const email=el('email').value.trim(),password=el('password').value,display_name=el('displayName').value.trim();
+ if(!email||password.length<8){message('authMessage','সঠিক ইমেইল ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।');return;}
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name},emailRedirectTo:location.origin}});
+ message('authMessage',error?error.message:(data.session?'অ্যাকাউন্ট তৈরি হয়েছে।':'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করে লগইন করুন।'));
+ if(data.session){await refreshAccount();}
+});
+el('loginBtn').addEventListener('click',async()=>{
+ const {data,error}=await db.auth.signInWithPassword({email:el('email').value.trim(),password:el('password').value});
+ message('authMessage',error?error.message:'লগইন সফল হয়েছে।');if(!error){await refreshAccount();await loadProducts();}
+});
+el('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();await refreshAccount();});
+el('applySeller').addEventListener('click',async()=>{
+ if(!currentUser){message('userMessage','আগে লগইন করুন।');return;}
+ const shop_name=el('shopName').value.trim(),contact_phone=el('shopPhone').value.trim();
+ if(!shop_name||!contact_phone){message('userMessage','দোকানের নাম ও যোগাযোগ নম্বর পূরণ করুন।');return;}
+ const {error}=await db.from('seller_applications').insert({user_id:currentUser.id,shop_name,contact_phone});
+ message('userMessage',error?'আবেদন জমা হয়নি: '+error.message:'আবেদন জমা হয়েছে। অনুমোদনের পর পণ্য যোগ করতে পারবেন।');
+ await refreshAccount();
+});
+el('addProduct').addEventListener('click',async()=>{
+ const name=el('productName').value.trim(),description=el('productDescription').value.trim(),price_bdt=Number(el('productPrice').value),stock=Number(el('productStock').value);
+ if(!name||!Number.isFinite(price_bdt)||price_bdt<=0||!Number.isInteger(stock)||stock<0){message('userMessage','পণ্যের নাম, সঠিক দাম ও স্টক দিন।');return;}
+ const {error}=await db.from('products').insert({seller_id:currentUser.id,name,description,price_bdt,stock,is_active:true});
+ message('userMessage',error?'পণ্য যোগ হয়নি: '+error.message:'পণ্য যোগ হয়েছে।');if(!error){el('productName').value='';el('productDescription').value='';el('productPrice').value='';await loadProducts();}
+});
+el('cartBtn').addEventListener('click',()=>alert(cart.length?'কার্টে '+cart.length+'টি পণ্য আছে। অর্ডার ব্যবস্থা এখনো চালু হয়নি।':'কার্ট খালি।'));
+el('search').addEventListener('input',filterProducts);
+el('year').textContent=new Date().getFullYear();
+db.auth.onAuthStateChange(()=>{setTimeout(async()=>{await refreshAccount();},0);});
+refreshAccount();loadProducts();
 </script>
 </body></html>
