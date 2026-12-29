@@ -48,6 +48,7 @@ footer{text-align:center;padding:24px;background:#123c29;color:white;margin-top:
 <div class="row"><div><label>দাম (টাকা)</label><input id="productPrice" type="number" min="0.01" step="0.01" placeholder="দাম"></div><div><label>স্টক</label><input id="productStock" type="number" min="0" step="1" value="1"></div></div>
 <button class="btn primary" id="addProduct">পণ্য যোগ করুন</button></div>
 <div id="userMessage" class="status" aria-live="polite"></div></section>
+<section class="panel hidden" id="adminPanel"><h2>অ্যাডমিন: বিক্রেতার আবেদন</h2><div id="adminApplications" class="muted">আবেদন লোড হচ্ছে…</div></section>
 <div class="actions" style="justify-content:space-between;align-items:center"><h2>আমাদের পণ্য</h2><span class="muted" id="productCount">লোড হচ্ছে…</span></div>
 <div class="grid" id="products"><div class="panel">পণ্য লোড হচ্ছে…</div></div>
 <div class="notice">অর্ডার ও অনলাইন পেমেন্ট এখনো চালু হয়নি। পেমেন্ট ব্যবস্থা ও নিরাপদ অর্ডার যাচাই সম্পন্ন হলে চালু করা হবে।</div>
@@ -81,13 +82,39 @@ async function loadProducts(){
  data.forEach(p=>box.appendChild(productCard(p)));el('productCount').textContent=data.length+'টি পণ্য';
  filterProducts();
 }
+async function loadAdminApplications(){
+ const box=el('adminApplications');if(!currentUser||currentProfile?.account_role!=='admin')return;
+ const {data,error}=await db.from('seller_applications').select('id,user_id,shop_name,contact_phone,status,created_at').order('created_at',{ascending:false});
+ box.replaceChildren();
+ if(error){box.textContent='আবেদন লোড করা যায়নি।';return;}
+ if(!data.length){box.textContent='এখনো কোনো আবেদন নেই।';return;}
+ data.forEach(app=>{
+  const item=document.createElement('div');item.className='panel';
+  const title=document.createElement('strong');title.textContent=app.shop_name+' — '+app.status;
+  const info=document.createElement('p');info.className='muted';info.textContent='যোগাযোগ: '+app.contact_phone+' | আবেদনকারী: '+app.user_id;
+  item.append(title,info);
+  if(app.status==='pending'){
+   const approve=document.createElement('button');approve.className='btn primary';approve.textContent='অনুমোদন';
+   approve.addEventListener('click',()=>reviewApplication(app.id,'approved'));
+   const reject=document.createElement('button');reject.className='btn danger';reject.textContent='প্রত্যাখ্যান';
+   reject.addEventListener('click',()=>reviewApplication(app.id,'rejected'));
+   const actions=document.createElement('div');actions.className='actions';actions.append(approve,reject);item.append(actions);
+  }
+  box.append(item);
+ });
+}
+async function reviewApplication(id,status){
+ const {error}=await db.from('seller_applications').update({status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq('id',id);
+ message('userMessage',error?'আবেদন আপডেট হয়নি।':'আবেদনের অবস্থা আপডেট হয়েছে।');
+ await refreshAccount();
+}
 function filterProducts(){const q=el('search').value.trim().toLowerCase();document.querySelectorAll('.product').forEach(p=>p.hidden=!p.dataset.name.includes(q));}
 async function refreshAccount(){
  const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;
  el('authPanel').classList.toggle('hidden',!!currentUser);el('userPanel').classList.toggle('hidden',!currentUser);
  if(!currentUser){currentProfile=null;return;}
  const {data:profile}=await db.from('profiles').select('display_name,account_role').eq('id',currentUser.id).maybeSingle();
- currentProfile=profile;el('welcome').textContent='স্বাগতম, '+(profile?.display_name||currentUser.email||'ব্যবহারকারী');
+ currentProfile=profile;el('adminPanel').classList.toggle('hidden',profile?.account_role!=='admin');if(profile?.account_role==='admin'){await loadAdminApplications();}el('welcome').textContent='স্বাগতম, '+(profile?.display_name||currentUser.email||'ব্যবহারকারী');
  el('roleText').textContent='অ্যাকাউন্টের ধরন: '+(profile?.account_role||'customer');
  const {data:apps}=await db.from('seller_applications').select('status,shop_name').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);
  const app=apps?.[0];el('sellerStatus').textContent=app?'বিক্রেতা আবেদন: '+app.shop_name+' — '+({pending:'পর্যালোচনায় আছে',approved:'অনুমোদিত',rejected:'অনুমোদিত হয়নি'}[app.status]||app.status):'আপনি এখনো বিক্রেতার আবেদন করেননি।';
