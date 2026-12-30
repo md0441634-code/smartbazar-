@@ -48,7 +48,13 @@ footer{text-align:center;padding:24px;background:#123c29;color:white;margin-top:
 <div class="row"><div><label>দাম (টাকা)</label><input id="productPrice" type="number" min="0.01" step="0.01" placeholder="দাম"></div><div><label>স্টক</label><input id="productStock" type="number" min="0" step="1" value="1"></div></div>
 <button class="btn primary" id="addProduct">পণ্য যোগ করুন</button></div>
 <div id="userMessage" class="status" aria-live="polite"></div></section>
-<section class="panel hidden" id="adminPanel"><h2>অ্যাডমিন: বিক্রেতার আবেদন</h2><div id="adminApplications" class="muted">আবেদন লোড হচ্ছে…</div></section>
+<section class="panel hidden" id="adminPanel"><h2>অ্যাডমিন প্যানেল</h2>
+<h3>নিজে পণ্য যোগ করুন</h3><p class="muted">শুধু বৈধ ও নিরাপদ সাধারণ পণ্যের তথ্য দিন।</p>
+<label>পণ্যের নাম</label><input id="adminProductName" placeholder="পণ্যের নাম">
+<label>বর্ণনা</label><textarea id="adminProductDescription" placeholder="পণ্যের বিবরণ"></textarea>
+<div class="row"><div><label>দাম (টাকা)</label><input id="adminProductPrice" type="number" min="0.01" step="0.01" placeholder="দাম"></div><div><label>স্টক</label><input id="adminProductStock" type="number" min="0" step="1" value="1"></div></div>
+<button class="btn primary" id="adminAddProduct">পণ্য যোগ করুন</button><div id="adminProductMessage" class="status" aria-live="polite"></div>
+<hr><h3>বিক্রেতার আবেদন</h3><div id="adminApplications" class="muted">আবেদন লোড হচ্ছে…</div></section>
 <div class="actions" style="justify-content:space-between;align-items:center"><h2>আমাদের পণ্য</h2><span class="muted" id="productCount">লোড হচ্ছে…</span></div>
 <div class="grid" id="products"><div class="panel">পণ্য লোড হচ্ছে…</div></div>
 <div class="notice">অর্ডার ও অনলাইন পেমেন্ট এখনো চালু হয়নি। পেমেন্ট ব্যবস্থা ও নিরাপদ অর্ডার যাচাই সম্পন্ন হলে চালু করা হবে।</div>
@@ -143,7 +149,15 @@ el('applySeller').addEventListener('click',async()=>{
  message('userMessage',error?'আবেদন জমা হয়নি: '+error.message:'আবেদন জমা হয়েছে। অনুমোদনের পর পণ্য যোগ করতে পারবেন।');
  await refreshAccount();
 });
-el('addProduct').addEventListener('click',async()=>{
+el('adminAddProduct').addEventListener('click',async()=>{
+  if(!currentUser||currentProfile?.account_role!=='admin'){message('adminProductMessage','শুধু অ্যাডমিন পণ্য যোগ করতে পারবেন।');return;}
+  const name=el('adminProductName').value.trim(),description=el('adminProductDescription').value.trim(),price_bdt=Number(el('adminProductPrice').value),stock=Number(el('adminProductStock').value);
+  if(!name||!Number.isFinite(price_bdt)||price_bdt<=0||!Number.isInteger(stock)||stock<0){message('adminProductMessage','পণ্যের নাম, সঠিক দাম ও স্টক পূরণ করুন।');return;}
+  const {error}=await db.from('products').insert({seller_id:currentUser.id,name,description,price_bdt,stock,is_active:true});
+  message('adminProductMessage',error?'পণ্য যোগ হয়নি: '+error.message:'পণ্য সফলভাবে যোগ হয়েছে।');
+  if(!error){el('adminProductName').value='';el('adminProductDescription').value='';el('adminProductPrice').value='';el('adminProductStock').value='1';await loadProducts();}
+ });
+ el('addProduct').addEventListener('click',async()=>{
  const name=el('productName').value.trim(),description=el('productDescription').value.trim(),price_bdt=Number(el('productPrice').value),stock=Number(el('productStock').value);
  if(!name||!Number.isFinite(price_bdt)||price_bdt<=0||!Number.isInteger(stock)||stock<0){message('userMessage','পণ্যের নাম, সঠিক দাম ও স্টক দিন।');return;}
  const {error}=await db.from('products').insert({seller_id:currentUser.id,name,description,price_bdt,stock,is_active:true});
